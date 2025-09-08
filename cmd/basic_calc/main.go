@@ -1,4 +1,4 @@
-package main 
+package main
 
 import (
 	"fmt"
@@ -8,56 +8,54 @@ import (
 func main(){
 	var selection int;
 
-	fmt.Printf("1. Addition\n2.Subtraction\n3.Multiplication\n4.Division\n")
+	fmt.Printf("1. Addition\n2. Subtraction\n3. Multiplication\n4. Division\n")
 	fmt.Scanf("%d", &selection)
 
 	switch selection{
 		case 1:
-			var num1, num2 int;
-			fmt.Print("Enter first Number:")
-			fmt.Scanf("%d", &num1)
-			fmt.Print("Enter second Number:")
-			fmt.Scanf("%d", &num2)
+			num1, num2 := input_prompt()
 			result := addition(num1, num2)
 			fmt.Printf("The sum of %v plus %v is, %v", num1, num2, result)
 		case 2:
-			var num1, num2 int;
-			fmt.Print("Enter first Number:")
-			fmt.Scanf("%d", &num1)
-			fmt.Print("Enter second Number:")
-			fmt.Scanf("%d", &num2)
+			num1, num2 := input_prompt()
 			result := subtraction(num1, num2)
 			fmt.Printf("The difference of %v minus %v is, %v", num1, num2, result)
 		case 3:
-			var num1, num2 int;
-			fmt.Print("Enter first Number:")
-			fmt.Scanf("%d", &num1)
-			fmt.Print("Enter second Number:")
-			fmt.Scanf("%d", &num2)
+			num1, num2 := input_prompt()
 			result := multiply(num1, num2)
 			fmt.Printf("The product of %v multiplied by %v is, %v", num1, num2, result)
 		case 4:
-			var num1, num2 float64;
-			fmt.Print("Enter first Number:")
-			fmt.Scanf("%f", &num1)
-			fmt.Print("Enter second Number:")
-			fmt.Scanf("%f", &num2)
-			result, remainder := division(num1, num2)
-			fmt.Printf("The  of %v divided by %v is, %v \n The remainder is %v", num1, num2, result, remainder)
+			division()
 		default:
 			fmt.Print("Hi")
 
 	}
 }
 
+func input_prompt() (int, int){
+	var num1, num2 int;
+	fmt.Print("Enter first Number:")
+	fmt.Scanf("%d", &num1)
+	fmt.Print("Enter second Number:")
+	fmt.Scanf("%d", &num2)
+	return num1, num2
+}
+
+
 func multiply(num1 int, num2 int) int {
 	var result int = num1*num2
 	return result
 }
 
-func division(num1 float64, num2 float64) (float64, int) {
+func division() (float64, int) {
+	var num1, num2 float64;
+	fmt.Print("Enter first Number:")
+	fmt.Scanf("%f", &num1)
+	fmt.Print("Enter second Number:")
+	fmt.Scanf("%f", &num2)
 	var result float64 = num1/num2
 	var remainder int = int(num1)%int(num2)
+	fmt.Printf("%v divided by %v is %v.\nThe remainder is %v.", num1, num2, result, remainder)
 	return result, remainder
 }
 
